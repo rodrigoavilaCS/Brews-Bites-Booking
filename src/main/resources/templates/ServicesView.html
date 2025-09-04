@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Our Services | Freddy's Wine & Charcuterie</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style>
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #a67c52;
+            padding: 16px 32px;
+            border-bottom: 2px solid #e0c9a6;
+        }
+        .nav-logo {
+            font-size: 1.3rem;
+            font-family: 'Georgia', serif;
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 24px;
+            font-size: 1.05rem;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover {
+            color: #f3e9df;
+        }
+        body {
+            margin: 0;
+            font-family: 'Georgia', 'Segoe UI', Arial, sans-serif;
+            background: #f8f5f2;
+            color: #3e2723;
+        }
+        .hero {
+            background: url('https://www.papiwines.com/cdn/shop/articles/drinks-to-complement-your-charcuterie-board-335259.jpg?v=1709173113') center/cover no-repeat;
+            height: 220px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-bottom: 2px solid #e0c9a6;
+        }
+        .hero-text {
+            background: rgba(255,255,255,0.85);
+            padding: 24px 36px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        h1 {
+            font-size: 2rem;
+            margin: 0 0 8px 0;
+            font-family: 'Georgia', serif;
+            letter-spacing: 1px;
+        }
+        .subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 0;
+            color: #7b5e3c;
+        }
+        .content {
+            max-width: 700px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            padding: 32px 28px;
+        }
+        .features {
+            display: flex;
+            justify-content: space-around;
+            margin: 32px 0;
+            flex-wrap: wrap;
+        }
+        .feature {
+            flex: 1 1 180px;
+            margin: 12px;
+            background: #f3e9df;
+            border-radius: 8px;
+            padding: 18px 12px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+        }
+        .feature h3 {
+            margin-top: 0;
+            color: #a67c52;
+            font-size: 1.1rem;
+        }
+        .feature .price {
+            color: #7b5e3c;
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: block;
+        }
+        .book-btn {
+            display: inline-block;
+            background: #a67c52;
+            color: #fff;
+            font-size: 1.15rem;
+            padding: 14px 36px;
+            border: none;
+            border-radius: 6px;
+            text-decoration: none;
+            margin-top: 24px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .book-btn:hover {
+            background: #7b5e3c;
+        }
+        footer {
+            text-align: center;
+            color: #a67c52;
+            margin: 40px 0 12px 0;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="/home" class="nav-logo">Freddy's Wine & Charcuterie</a>
+            <div class="nav-links">
+                <a href="/home">Home</a>
+                <a href="/services">Services</a>
+                <a href="/booking">Book Now</a>
+            </div>
+        </nav>
+    </header>
+    <div class="hero">
+        <div class="hero-text">
+            <h1>Our Services</h1>
+            <p class="subtitle">Explore our curated offerings for every occasion</p>
+        </div>
+    </div>
+    <div class="content">
+        <div class="features" id="services-list">
+            <!-- Services will be loaded here -->
+        </div>
+        <div style="text-align:center;">
+            <a href="/booking" class="book-btn">Book Now</a>
+        </div>
+    </div>
+    <footer>
+        &copy; 2025 Freddy's Wine & Charcuterie &mdash; Crafted with passion in your neighborhood.
+    </footer>
+    <script>
+        // Fetch services from backend and render them
+        fetch('/api/services')
+            .then(response => response.json())
+            .then(services => {
+                const container = document.getElementById('services-list');
+                container.innerHTML = '';
+                services.forEach(service => {
+                    const div = document.createElement('div');
+                    div.className = 'feature';
+                    div.innerHTML = `
+                        <h3>${service.name}</h3>
+                        <span class="price">$${Number(service.price).toFixed(2)}</span>
+                        <p>${service.description || ''}</p>
+                    `;
+                    container.appendChild(div);
+                });
+            })
+            .catch(err => {
+                document.getElementById('services-list').innerHTML = '<p>Unable to load services at this time.</p>';
+            });
+    </script>
+</body>
+</html>
